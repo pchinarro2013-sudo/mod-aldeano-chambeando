@@ -1,12 +1,12 @@
 package com.aldeanos;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -16,9 +16,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 /** Los aldeanos trabajan quietos, en un radio de 8 bloques, y guardan en el cofre mas cercano. */
 final class Trabajos {
@@ -220,13 +220,14 @@ final class Trabajos {
 			return;
 		}
 		BlockState estado = mundo.getBlockState(objetivo);
-		List<ItemStack> botin = Block.getDrops(estado, mundo, objetivo, (BlockEntity) null);
+		// Rompe el bloque soltando su botin y recoge lo que haya caido alli.
+		mundo.destroyBlock(objetivo, true);
 		if (estado.getBlock() instanceof CropBlock cultivo) {
 			mundo.setBlockAndUpdate(objetivo, cultivo.getStateForAge(0));
-		} else {
-			mundo.destroyBlock(objetivo, false);
 		}
-		for (ItemStack pila : botin) {
+		for (ItemEntity caido : mundo.getEntitiesOfClass(ItemEntity.class, new AABB(objetivo).inflate(1.0))) {
+			ItemStack pila = caido.getItem().copy();
+			caido.discard();
 			guardar(mundo, posCofre, cofre, pila);
 		}
 	}

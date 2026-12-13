@@ -91,7 +91,6 @@ public class Aldeanos implements ModInitializer {
 		}
 		aldeano.setNoAi(true);
 		aldeano.setNoGravity(true);
-		aldeano.setInvulnerable(true);
 		pila.add(aldeano);
 	}
 
@@ -116,7 +115,6 @@ public class Aldeanos implements ModInitializer {
 	private static void liberar(Villager aldeano) {
 		aldeano.setNoAi(false);
 		aldeano.setNoGravity(false);
-		aldeano.setInvulnerable(false);
 	}
 
 	private static void soltarTodos(UUID id) {
