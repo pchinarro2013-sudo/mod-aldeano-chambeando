@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "aldeanos",
+  "version": "${version}",
+  "name": "Aldeanos Trabajadores",
+  "description": "Captura aldeanos y ponlos a trabajar.",
+  "environment": "*",
+  "entrypoints": { "main": ["com.aldeanos.Aldeanos"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
